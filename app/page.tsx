@@ -13,6 +13,8 @@ import JudgmentScreen from "@/components/JudgmentScreen";
 import LearnScreen from "@/components/LearnScreen";
 import NormalEndScreen from "@/components/NormalEndScreen";
 import { chapters, type Choice } from "@/data/scenario";
+import { toDisplayMeter } from "@/lib/meter";
+import { reportChoices } from "@/lib/useStats";
 
 type Phase =
   | "title"
@@ -30,7 +32,7 @@ export default function Home() {
   const [chapterIndex, setChapterIndex] = useState(0);
   const [history, setHistory] = useState<Choice[]>([]);
 
-  const meter = history.reduce((s, c) => s + c.meter, 0);
+  const meter = toDisplayMeter(history.reduce((s, c) => s + c.meter, 0));
   const flags = [...new Set(history.flatMap((c) => c.flags))].sort(
     (a, b) => a - b,
   );
@@ -54,6 +56,9 @@ export default function Home() {
       setChapterIndex((i) => i + 1);
       return;
     }
+    // プレイ完了時に選択肢IDだけを集計へ送る（個人を識別する情報は送らない）
+    reportChoices(history.map((c) => c.id));
+
     // 第四章で安全な選択肢（フラグの立たない選択）を選んだ場合のみ、ふつうのエンドへ
     const lastChoice = history[history.length - 1];
     setPhase(lastChoice && lastChoice.flags.length === 0 ? "normalEnd" : "reversal");

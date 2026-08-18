@@ -9,7 +9,7 @@ export default function MeterBar({ value }: { value: number }) {
   const [particles, setParticles] = useState<Particle[]>([]);
   const prevValue = useRef(value);
   const nextId = useRef(0);
-  const shown = Math.min(value, 100);
+  const shown = value;
 
   useEffect(() => {
     if (value > prevValue.current) {

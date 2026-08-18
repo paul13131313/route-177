@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ROUTE 177
 
-## Getting Started
+性的同意について考えるための、啓発を目的とした恋愛リアリティゲーム。
 
-First, run the development server:
+職場の後輩と金曜の夜に飲みに行くだけの物語を、ふつうの選択肢で最後まで遊ぶ。
+遊び終わったあとに、画面上部の「ドキドキ度」メーターが刑法176条1項の8類型の加算値だったことが明かされる。
+
+- 性的な描写は一切ない（行為の直前で暗転して終わる）
+- キャラクターイラストは1枚も使わない（全編一人称視点）
+- 法的な断定はしない（「該当する可能性があります」表記）
+- プレイヤーを罵倒・断罪しない
+- 安全な選択を選び続けると「ふつうのエンド」に着く
+
+## 開発
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3023 で起動する。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 構成
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| パス | 役割 |
+|---|---|
+| `data/scenario.ts` | シナリオ全文・8類型・学びカード・相談窓口。CMSは使わない |
+| `lib/meter.ts` | ドキドキ度の表示用の圧縮（最大80%で止める） |
+| `lib/redis.ts` | Upstash Redis のクライアント生成 |
+| `lib/useStats.ts` | 選択率の取得と送信 |
+| `app/api/choice` | 選択肢IDを INCR する（POST） |
+| `app/api/stats` | 全選択肢のカウントを MGET して章ごとの割合を返す（GET） |
+| `app/help` | 相談窓口ページ（常設リンク先） |
 
-## Learn More
+プレイ中の進行は React state のみで保持し、保存しない。リロードで最初から。
 
-To learn more about Next.js, take a look at the following resources:
+## 選択率の集計について
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+選択肢IDのカウントのみを保存する。個人情報・IPアドレスは一切保存しない。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Vercel に以下の環境変数を設定すると集計が有効になる。
 
-## Deploy on Vercel
+```
+UPSTASH_REDIS_REST_URL
+UPSTASH_REDIS_REST_TOKEN
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+未設定のあいだは API が 503 を返し、画面には `data/scenario.ts` の `mockRate`（参考値）が
+「※ 集計に接続していないため、参考値を表示しています。」の注記つきで表示される。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## OGP
+
+`public/og.png` に静的PNGを1枚置いている（1200x630）。ネタバレを避け、恋愛ゲーム風のまま。
+作り直すときは HTML をヘッドレスChromeで1回レンダリングして書き出す（動的生成はしない）。
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1200,630 --screenshot=public/og.png --virtual-time-budget=5000 \
+  "file://$PWD/og-source.html"
+```

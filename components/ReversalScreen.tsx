@@ -16,7 +16,7 @@ export default function ReversalScreen({
 }) {
   const [lineIndex, setLineIndex] = useState(0);
   const [stage, setStage] = useState<Stage>("lines");
-  const shown = Math.min(meter, 100);
+  const shown = meter;
 
   useEffect(() => {
     const durations: Partial<Record<Stage, [Stage, number]>> = {

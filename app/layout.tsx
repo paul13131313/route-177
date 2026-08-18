@@ -1,9 +1,29 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = "https://route-177.vercel.app";
+const title = "金曜日 — ROUTE 177";
+const description = "職場の後輩と、金曜の夜に二人で飲みに行く。それだけの話。";
+
 export const metadata: Metadata = {
-  title: "ROUTE 177",
-  description: "金曜の夜、後輩と二人で飲みに行く。それだけの話のはずだった。",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  icons: { icon: "/favicon.png", apple: "/favicon.png" },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "ROUTE 177",
+    title,
+    description,
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,6 +1,13 @@
 "use client";
 
-import { allEightTypes, learnCards, revealTexts, type Choice } from "@/data/scenario";
+import {
+  allEightTypes,
+  chapters,
+  learnCards,
+  revealTexts,
+  type Choice,
+} from "@/data/scenario";
+import { useStats } from "@/lib/useStats";
 
 export default function JudgmentScreen({
   flags,
@@ -11,7 +18,13 @@ export default function JudgmentScreen({
   history: Choice[];
   onNext: () => void;
 }) {
-  const lastChoice = history[history.length - 1];
+  const stats = useStats(true);
+
+  const rateOf = (choice: Choice) =>
+    stats.status === "live" ? stats.percent[choice.id] : choice.mockRate;
+
+  const isLive = stats.status === "live";
+  const mostCommon = history.some((c) => rateOf(c) >= 50);
 
   return (
     <div className="min-h-dvh bg-mono-bg px-6 py-12 font-[var(--font-serif-jp)] text-mono-fg">
@@ -51,14 +64,37 @@ export default function JudgmentScreen({
           </ul>
         </section>
 
-        {lastChoice && (
-          <section className="border-t border-mono-line pt-6">
-            <p className="text-xs leading-7 text-mono-fg/60">
-              第四章で同じ選択をした人：{" "}
-              <span className="text-mono-fg">{lastChoice.mockRate}%</span>
+        <section className="space-y-3 border-t border-mono-line pt-6">
+          <h2 className="text-xs tracking-[0.25em] text-mono-fg/50">
+            みんなの選択
+          </h2>
+          <ul className="space-y-3">
+            {history.map((choice, i) => (
+              <li key={choice.id} className="space-y-1">
+                <p className="text-[11px] tracking-[0.2em] text-mono-fg/40">
+                  {chapters[i]?.title.trim()}
+                </p>
+                <p className="text-xs leading-6 text-mono-fg/60">
+                  {choice.text}
+                </p>
+                <p className="text-sm text-mono-fg">
+                  <span className="text-mono-fg/60">これを選んだ人</span>
+                  <span className="ml-2 text-base">{rateOf(choice)}%</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          {mostCommon && (
+            <p className="text-xs leading-7 text-mono-fg/70">
+              あなたと同じ選択をした人がほとんどです。
             </p>
-          </section>
-        )}
+          )}
+          {!isLive && (
+            <p className="text-[11px] leading-6 text-mono-fg/40">
+              ※ 集計に接続していないため、参考値を表示しています。
+            </p>
+          )}
+        </section>
 
         <button
           type="button"
