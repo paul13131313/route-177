@@ -17,9 +17,9 @@ export default function ReversalScreen({
   const [stage, setStage] = useState<Stage>("lines");
 
   useEffect(() => {
+    // counter は読み終えるタイミングが人によって違うため自動送りにしない（タップで進む）
     const durations: Partial<Record<Stage, [Stage, number]>> = {
       blackout: ["counter", 3000],
-      counter: ["title", 4200],
     };
     const next = durations[stage];
     if (!next) return;
@@ -52,7 +52,11 @@ export default function ReversalScreen({
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-black px-8 text-center">
       {stage === "counter" && (
-        <div className="fade-in-slow w-full max-w-[300px] space-y-5 font-[var(--font-serif-jp)] text-mono-fg">
+        <button
+          type="button"
+          onClick={() => setStage("title")}
+          className="fade-in-slow flex w-full max-w-[300px] flex-col items-center gap-5 font-[var(--font-serif-jp)] text-mono-fg"
+        >
           <JpText
             text={revealTexts.counterLead}
             className="block text-xs leading-7 text-mono-fg/70"
@@ -65,7 +69,8 @@ export default function ReversalScreen({
             text={revealTexts.counterCaption}
             className="block text-xs leading-7 text-mono-fg/70"
           />
-        </div>
+          <span className="pt-4 text-xs text-mono-fg/40">▼ タップ</span>
+        </button>
       )}
 
       {stage === "title" && (
