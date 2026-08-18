@@ -12,7 +12,7 @@ import ReplayScreen from "@/components/ReplayScreen";
 import JudgmentScreen from "@/components/JudgmentScreen";
 import LearnScreen from "@/components/LearnScreen";
 import NormalEndScreen from "@/components/NormalEndScreen";
-import { chapters, type Choice, type FlagId } from "@/data/scenario";
+import { chapters, type Choice } from "@/data/scenario";
 
 type Phase =
   | "title"
@@ -30,10 +30,10 @@ export default function Home() {
   const [chapterIndex, setChapterIndex] = useState(0);
   const [history, setHistory] = useState<Choice[]>([]);
 
-  const meter = history.reduce((sum, c) => sum + c.meter, 0);
+  const meter = history.reduce((s, c) => s + c.meter, 0);
   const flags = [...new Set(history.flatMap((c) => c.flags))].sort(
     (a, b) => a - b,
-  ) as FlagId[];
+  );
 
   const reversed =
     phase === "reversal" ||
@@ -54,8 +54,9 @@ export default function Home() {
       setChapterIndex((i) => i + 1);
       return;
     }
+    // 第四章で安全な選択肢（フラグの立たない選択）を選んだ場合のみ、ふつうのエンドへ
     const lastChoice = history[history.length - 1];
-    setPhase(lastChoice?.safe ? "normalEnd" : "reversal");
+    setPhase(lastChoice && lastChoice.flags.length === 0 ? "normalEnd" : "reversal");
   }
 
   function handleRestart() {
@@ -102,9 +103,7 @@ export default function Home() {
   }
 
   if (phase === "replay") {
-    return (
-      <ReplayScreen history={history} onNext={() => setPhase("judgment")} />
-    );
+    return <ReplayScreen history={history} onNext={() => setPhase("judgment")} />;
   }
 
   if (phase === "judgment") {
@@ -121,5 +120,5 @@ export default function Home() {
     return <LearnScreen flags={flags} onRestart={handleRestart} />;
   }
 
-  return <NormalEndScreen onRestart={handleRestart} />;
+  return <NormalEndScreen flags={flags} onRestart={handleRestart} />;
 }

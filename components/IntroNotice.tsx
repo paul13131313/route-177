@@ -1,10 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { noticeLines } from "@/data/scenario";
 import ConsultLink from "./ConsultLink";
 
 const WAIT_MS = 3000;
+
+const noticeLines = [
+  "このゲームには性的な描写はありません。",
+  "性的同意について考えるための、啓発を目的とした作品です。",
+  "このゲームの内容は、法的な助言ではありません。",
+];
 
 export default function IntroNotice({ onStart }: { onStart: () => void }) {
   const [canProceed, setCanProceed] = useState(false);

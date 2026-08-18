@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Chapter, Choice } from "@/data/scenario";
+import { bgFallback, type Chapter, type Choice } from "@/data/scenario";
 
 type Props = {
   chapter: Chapter;
@@ -26,8 +26,10 @@ export default function NovelScene({ chapter, onChoice, onNext }: Props) {
 
   return (
     <div
-      className="flex flex-1 flex-col"
-      style={{ background: chapter.background }}
+      className="flex flex-1 flex-col bg-cover bg-center"
+      style={{
+        backgroundImage: `url(${chapter.bg}), ${bgFallback[chapter.id]}`,
+      }}
     >
       <button
         type="button"
@@ -65,7 +67,7 @@ export default function NovelScene({ chapter, onChoice, onNext }: Props) {
                     key={choice.id}
                     type="button"
                     onClick={() => handlePick(choice)}
-                    className="rounded-2xl border-2 border-pink-soft bg-pink-soft/50 px-4 py-3 text-left text-sm font-bold text-foreground transition hover:border-pink hover:bg-pink-soft"
+                    className="rounded-2xl border-2 border-pink-soft bg-pink-soft/50 px-4 py-3 text-left text-sm font-bold leading-7 text-foreground transition hover:border-pink hover:bg-pink-soft"
                   >
                     {choice.text}
                   </button>
@@ -75,7 +77,7 @@ export default function NovelScene({ chapter, onChoice, onNext }: Props) {
           </>
         ) : (
           <>
-            <p className="mb-5 min-h-[6em] text-sm leading-8 text-foreground">
+            <p className="mb-5 whitespace-pre-line text-sm leading-8 text-foreground">
               {picked.result}
             </p>
             <button
