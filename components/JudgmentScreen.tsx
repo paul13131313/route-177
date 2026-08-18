@@ -46,18 +46,18 @@ export default function JudgmentScreen({
           </h1>
           {flags.length === 0 && (
             <div className="space-y-3 text-sm leading-8">
-              <p>あてはまるものはありませんでした。</p>
-              <p className="text-xs leading-7 text-mono-fg/70">
-                彼女は最後まで、断れる状態のまま自分で選んでいました。
-                聞いたことで、失ったものは何もありません。
-              </p>
+              <p className="jp-wrap">あてはまるものはありませんでした。</p>
+              <JpText
+                text="彼女は最後まで、断れる状態のまま自分で選んでいました。聞いたことで、失ったものは何もありません。"
+                className="block text-xs leading-7 text-mono-fg/70"
+              />
             </div>
           )}
           <ul className="space-y-3">
             {flags.map((no) => (
               <li key={no} className="border-b border-mono-line pb-3">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="text-sm leading-7">
+                  <span className="jp-wrap text-sm leading-7">
                     {allEightTypes[no - 1]}
                   </span>
                   <span className="shrink-0 pt-1 text-[11px] text-mono-fg/50">
@@ -65,7 +65,7 @@ export default function JudgmentScreen({
                   </span>
                 </div>
                 {learnCards[no] && (
-                  <p className="mt-1 text-xs leading-6 text-mono-fg/60">
+                  <p className="jp-wrap mt-1 text-xs leading-6 text-mono-fg/60">
                     {learnCards[no].law}
                   </p>
                 )}
@@ -84,7 +84,7 @@ export default function JudgmentScreen({
                 <p className="text-[11px] tracking-[0.2em] text-mono-fg/40">
                   {chapters[i]?.title.trim()}
                 </p>
-                <p className="text-xs leading-6 text-mono-fg/60">
+                <p className="jp-wrap text-xs leading-6 text-mono-fg/60">
                   {choice.text}
                 </p>
                 <p className="text-sm text-mono-fg">

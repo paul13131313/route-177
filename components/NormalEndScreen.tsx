@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { normalEnding, normalEndingSentHome } from "@/data/scenario";
+import JpText from "./JpText";
 
 // 安全な選択で終わった場合のエンド。
 // ここで終わりにせず、このあと必ず彼女視点のリプレイと解説に進む。
@@ -27,7 +28,7 @@ export default function NormalEndScreen({
             line === "" ? (
               <span key={`sp-${i}`} className="block h-4" />
             ) : (
-              <span key={line} className="block">
+              <span key={line} className="jp-wrap block">
                 {line}
               </span>
             ),
@@ -46,9 +47,10 @@ export default function NormalEndScreen({
         <p className="text-xs tracking-[0.3em] text-pink-deep">
           {ending.title}
         </p>
-        <p className="whitespace-pre-line text-sm leading-8 text-foreground">
-          {ending.note}
-        </p>
+        <JpText
+          text={ending.note}
+          className="block text-sm leading-8 text-foreground"
+        />
         <button
           type="button"
           onClick={onNext}

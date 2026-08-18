@@ -39,18 +39,24 @@ export default function LearnScreen({
               key={no}
               className="space-y-4 rounded-lg border border-mono-line px-5 py-6"
             >
-              <h2 className="text-sm leading-7">{card.law}</h2>
+              <h2 className="jp-wrap text-sm leading-7">{card.law}</h2>
               <div className="space-y-1">
                 <p className="text-[11px] tracking-[0.2em] text-mono-fg/40">
                   なぜ同意が成り立たなくなるのか
                 </p>
-                <p className="text-xs leading-7 text-mono-fg/80">{card.why}</p>
+                <JpText
+                  text={card.why}
+                  className="block text-xs leading-7 text-mono-fg/80"
+                />
               </div>
               <div className="space-y-1">
                 <p className="text-[11px] tracking-[0.2em] text-mono-fg/40">
                   あの場面でできたこと
                 </p>
-                <p className="text-xs leading-7 text-mono-fg">{card.how}</p>
+                <JpText
+                  text={card.how}
+                  className="block text-xs leading-7 text-mono-fg"
+                />
               </div>
             </section>
           );
@@ -62,14 +68,18 @@ export default function LearnScreen({
           </summary>
           <ul className="mt-4 space-y-3 text-xs leading-6 text-mono-fg/70">
             {allEightTypes.map((type) => (
-              <li key={type}>{type}</li>
+              <li key={type} className="jp-wrap">
+                {type}
+              </li>
             ))}
           </ul>
         </details>
 
         <section className="space-y-3 border-t border-mono-line pt-6 text-xs leading-7 text-mono-fg/70">
           {closingNotes.map((note) => (
-            <p key={note}>{note}</p>
+            <p key={note} className="jp-wrap">
+              {note}
+            </p>
           ))}
         </section>
 

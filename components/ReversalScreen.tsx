@@ -40,7 +40,7 @@ export default function ReversalScreen({
       >
         <span className="block text-base leading-10 text-white/90">
           {routeEnding.lines.slice(0, lineIndex + 1).map((line) => (
-            <span key={line} className="block">
+            <span key={line} className="jp-wrap block">
               {line}
             </span>
           ))}

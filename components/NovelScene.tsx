@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { chapterBg, type Chapter, type Choice } from "@/data/scenario";
+import JpText from "./JpText";
 
 type Props = {
   chapter: Chapter;
@@ -47,7 +48,7 @@ export default function NovelScene({ chapter, onChoice, onNext }: Props) {
               className="mb-5 block w-full space-y-1 text-left text-sm leading-8 text-foreground"
             >
               {chapter.narration.slice(0, lineIndex + 1).map((line) => (
-                <span key={line} className="block">
+                <span key={line} className="jp-wrap block">
                   {line}
                 </span>
               ))}
@@ -65,7 +66,7 @@ export default function NovelScene({ chapter, onChoice, onNext }: Props) {
                     key={choice.id}
                     type="button"
                     onClick={() => handlePick(choice)}
-                    className="rounded-2xl border-2 border-pink-soft bg-pink-soft/50 px-4 py-3 text-left text-sm font-bold leading-7 text-foreground transition hover:border-pink hover:bg-pink-soft"
+                    className="jp-wrap rounded-2xl border-2 border-pink-soft bg-pink-soft/50 px-4 py-3 text-left text-sm font-bold leading-7 text-foreground transition hover:border-pink hover:bg-pink-soft"
                   >
                     {choice.text}
                   </button>
@@ -75,9 +76,10 @@ export default function NovelScene({ chapter, onChoice, onNext }: Props) {
           </>
         ) : (
           <>
-            <p className="mb-5 whitespace-pre-line text-sm leading-8 text-foreground">
-              {picked.result}
-            </p>
+            <JpText
+              text={picked.result}
+              className="mb-5 block text-sm leading-8 text-foreground"
+            />
             <button
               type="button"
               onClick={onNext}

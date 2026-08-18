@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { revealTexts, type Choice } from "@/data/scenario";
+import JpText from "./JpText";
 
 export default function ReplayScreen({
   history,
@@ -25,7 +26,7 @@ export default function ReplayScreen({
             line === "" ? (
               <span key={`sp-${i}`} className="block h-4" />
             ) : (
-              <span key={line} className="block">
+              <span key={line} className="jp-wrap block">
                 {line}
               </span>
             ),
@@ -47,20 +48,22 @@ export default function ReplayScreen({
               <p className="text-[11px] tracking-[0.2em] text-mono-fg/40">
                 {revealTexts.columnA}
               </p>
-              <p className="text-xs leading-6 text-mono-fg/50">
+              <p className="jp-wrap text-xs leading-6 text-mono-fg/50">
                 {choice.text}
               </p>
-              <p className="whitespace-pre-line text-xs leading-6 text-mono-fg/50">
-                {choice.result}
-              </p>
+              <JpText
+                text={choice.result}
+                className="block text-xs leading-6 text-mono-fg/50"
+              />
             </div>
             <div className="space-y-1">
               <p className="text-[11px] tracking-[0.2em] text-mono-fg/40">
                 {revealTexts.columnB}
               </p>
-              <p className="whitespace-pre-line text-base leading-9 text-mono-fg">
-                {choice.truth}
-              </p>
+              <JpText
+                text={choice.truth}
+                className="block text-base leading-9 text-mono-fg"
+              />
             </div>
           </div>
         ))}

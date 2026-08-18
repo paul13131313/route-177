@@ -40,6 +40,15 @@ body.reversed {
   font-family: var(--font-serif-jp);
 }
 
+/* 日本語の折り返し。
+   balance で行の長さを揃え、「す。」だけが次行に落ちる孤立行を防ぐ。
+   auto-phrase は対応ブラウザ（Chrome系）でさらに文節単位に寄せる。 */
+.jp-wrap {
+  text-wrap: balance;
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
 @keyframes fade-in-slow {
   from {
     opacity: 0;

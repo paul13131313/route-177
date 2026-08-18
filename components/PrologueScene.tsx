@@ -18,7 +18,7 @@ export default function PrologueScene({ onNext }: { onNext: () => void }) {
       <span className="min-h-[40dvh] rounded-t-3xl border-t-4 border-pink bg-white px-5 pb-8 pt-6 text-left shadow-[0_-4px_24px_rgba(255,123,169,0.35)]">
         <span className="block space-y-1 text-sm leading-8 text-foreground">
           {prologue.lines.slice(0, lineIndex + 1).map((line) => (
-            <span key={line} className="block">
+            <span key={line} className="jp-wrap block">
               {line}
             </span>
           ))}

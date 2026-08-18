@@ -38,14 +38,14 @@ export default function IntroNotice({ onStart }: { onStart: () => void }) {
             この作品のテーマについて
           </summary>
           <div className="mt-4 space-y-3 rounded-2xl bg-white/70 px-5 py-4 text-xs leading-7 text-foreground/70">
-            <p>
-              性的同意について考えるための、啓発を目的とした作品です。
-              直接的な描写はありませんが、性暴力に関連するテーマを扱います。
-            </p>
-            <p>
-              つらいと感じたら、途中でやめて構いません。
-              いつでも下記に相談できます。
-            </p>
+            <JpText
+              text="性的同意について考えるための、啓発を目的とした作品です。直接的な描写はありませんが、性暴力に関連するテーマを扱います。"
+              className="block"
+            />
+            <JpText
+              text="つらいと感じたら、途中でやめて構いません。いつでも下記に相談できます。"
+              className="block"
+            />
             <ul className="space-y-1">
               {helplines.map((line) => (
                 <li key={line.tel}>
