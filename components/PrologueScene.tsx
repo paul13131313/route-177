@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { bgFallback, prologue } from "@/data/scenario";
+import { chapterBg, prologue } from "@/data/scenario";
 
 export default function PrologueScene({ onNext }: { onNext: () => void }) {
   const [lineIndex, setLineIndex] = useState(0);
@@ -12,7 +12,7 @@ export default function PrologueScene({ onNext }: { onNext: () => void }) {
       type="button"
       onClick={() => (isLast ? onNext() : setLineIndex((i) => i + 1))}
       className="flex min-h-dvh w-full flex-col"
-      style={{ background: bgFallback.ch1 }}
+      style={{ background: chapterBg.ch1 }}
     >
       <span className="flex-1" />
       <span className="min-h-[40dvh] rounded-t-3xl border-t-4 border-pink bg-white px-5 pb-8 pt-6 text-left shadow-[0_-4px_24px_rgba(255,123,169,0.35)]">

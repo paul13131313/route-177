@@ -367,13 +367,31 @@ export const helplines = [
 ];
 
 // ============================================
-// プロトタイプ用の背景（写真未配置のあいだの代替）
-// bg の画像が置かれれば、そちらが上に重なって表示される
+// 背景（写真は使わず、色味だけで場面を出す）
+//
+// 各章、下地の色に「その場の光源」を1つ重ねている。
+//   ch1 窓から残っている夕方の光
+//   ch2 店内の暖色の照明
+//   ch3 ホームの明かりが足元だけ照らしている
+//   ch4 部屋の隅の間接照明
+// Chapter.bg（画像パス）は今は使っていない。
 // ============================================
 
-export const bgFallback: Record<string, string> = {
-  ch1: "linear-gradient(180deg, #2b3a55, #1a2233)",
-  ch2: "linear-gradient(180deg, #6b3a2e, #2e1a14)",
-  ch3: "linear-gradient(180deg, #1c2a3a, #0d1620)",
-  ch4: "linear-gradient(180deg, #3a2a35, #16101a)",
+export const chapterBg: Record<string, string> = {
+  ch1: [
+    "radial-gradient(120% 55% at 72% 8%, rgba(255,186,120,0.20), transparent 62%)",
+    "linear-gradient(180deg, #2b3a55 0%, #1a2233 60%, #121824 100%)",
+  ].join(", "),
+  ch2: [
+    "radial-gradient(95% 45% at 50% 12%, rgba(255,168,88,0.30), transparent 66%)",
+    "linear-gradient(180deg, #6b3a2e 0%, #3d1f16 62%, #241009 100%)",
+  ].join(", "),
+  ch3: [
+    "radial-gradient(120% 30% at 50% 56%, rgba(255,172,84,0.16), transparent 70%)",
+    "linear-gradient(180deg, #1c2a3a 0%, #101a26 58%, #080d14 100%)",
+  ].join(", "),
+  ch4: [
+    "radial-gradient(65% 38% at 80% 10%, rgba(255,198,148,0.16), transparent 66%)",
+    "linear-gradient(180deg, #3a2a35 0%, #211724 55%, #120c16 100%)",
+  ].join(", "),
 };

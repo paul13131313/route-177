@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { bgFallback, type Chapter, type Choice } from "@/data/scenario";
+import { chapterBg, type Chapter, type Choice } from "@/data/scenario";
 
 type Props = {
   chapter: Chapter;
@@ -26,10 +26,8 @@ export default function NovelScene({ chapter, onChoice, onNext }: Props) {
 
   return (
     <div
-      className="flex flex-1 flex-col bg-cover bg-center"
-      style={{
-        backgroundImage: `url(${chapter.bg}), ${bgFallback[chapter.id]}`,
-      }}
+      className="flex flex-1 flex-col"
+      style={{ background: chapterBg[chapter.id] }}
     >
       <button
         type="button"
