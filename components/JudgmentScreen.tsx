@@ -8,6 +8,7 @@ import {
   type Choice,
 } from "@/data/scenario";
 import { useStats } from "@/lib/useStats";
+import JpText from "./JpText";
 
 export default function JudgmentScreen({
   flags,
@@ -29,20 +30,29 @@ export default function JudgmentScreen({
   return (
     <div className="min-h-dvh bg-mono-bg px-6 py-12 font-[var(--font-serif-jp)] text-mono-fg">
       <div className="mx-auto max-w-[375px] space-y-10">
-        <section className="space-y-3 text-xs leading-7 text-mono-fg/70">
-          {revealTexts.afterReplay.map((line, i) =>
-            line === "" ? (
-              <div key={`sp-${i}`} className="h-2" />
-            ) : (
-              <p key={line}>{line}</p>
-            ),
-          )}
+        <section className="space-y-3">
+          <JpText
+            text={revealTexts.judgmentIntro}
+            className="block text-xs leading-7 text-mono-fg/70"
+          />
+          <p className="text-[11px] leading-6 text-mono-fg/40">
+            ※ これは法的な判断ではありません。
+          </p>
         </section>
 
         <section className="space-y-4">
           <h1 className="text-xs tracking-[0.25em] text-mono-fg/50">
-            {revealTexts.meterAfter}
+            {revealTexts.judgmentHeading}
           </h1>
+          {flags.length === 0 && (
+            <div className="space-y-3 text-sm leading-8">
+              <p>あてはまるものはありませんでした。</p>
+              <p className="text-xs leading-7 text-mono-fg/70">
+                彼女は最後まで、断れる状態のまま自分で選んでいました。
+                聞いたことで、失ったものは何もありません。
+              </p>
+            </div>
+          )}
           <ul className="space-y-3">
             {flags.map((no) => (
               <li key={no} className="border-b border-mono-line pb-3">

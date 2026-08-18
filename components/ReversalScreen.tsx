@@ -2,28 +2,24 @@
 
 import { useEffect, useState } from "react";
 import { revealTexts, routeEnding } from "@/data/scenario";
+import JpText from "./JpText";
 
-type Stage = "lines" | "blackout" | "meter" | "shatter" | "counter" | "title";
+type Stage = "lines" | "blackout" | "counter" | "title";
 
 export default function ReversalScreen({
-  meter,
   flagCount,
   onNext,
 }: {
-  meter: number;
   flagCount: number;
   onNext: () => void;
 }) {
   const [lineIndex, setLineIndex] = useState(0);
   const [stage, setStage] = useState<Stage>("lines");
-  const shown = meter;
 
   useEffect(() => {
     const durations: Partial<Record<Stage, [Stage, number]>> = {
-      blackout: ["meter", 3000],
-      meter: ["shatter", 1600],
-      shatter: ["counter", 1100],
-      counter: ["title", 2600],
+      blackout: ["counter", 3000],
+      counter: ["title", 4200],
     };
     const next = durations[stage];
     if (!next) return;
@@ -53,36 +49,22 @@ export default function ReversalScreen({
     );
   }
 
-  const meterBlock = (
-    <div className="w-full max-w-[280px]">
-      <div className="mb-2 flex items-center justify-between text-xs font-bold text-pink">
-        <span>♡ {revealTexts.meterBreak}</span>
-        <span>{shown}%</span>
-      </div>
-      <div className="h-4 w-full overflow-hidden rounded-full bg-pink-soft/20">
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-pink to-pink-deep"
-          style={{ width: `${shown}%` }}
-        />
-      </div>
-    </div>
-  );
-
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-black px-8 text-center">
-      {stage === "meter" && <div className="fade-in-slow">{meterBlock}</div>}
-
-      {stage === "shatter" && <div className="meter-shatter">{meterBlock}</div>}
-
       {stage === "counter" && (
-        <div className="fade-in-slow w-full max-w-[280px] font-[var(--font-serif-jp)] text-mono-fg">
-          <p className="mb-3 text-xs tracking-[0.25em] text-mono-fg/60">
-            {revealTexts.meterAfter}
-          </p>
+        <div className="fade-in-slow w-full max-w-[300px] space-y-5 font-[var(--font-serif-jp)] text-mono-fg">
+          <JpText
+            text={revealTexts.counterLead}
+            className="block text-xs leading-7 text-mono-fg/70"
+          />
           <p className="text-5xl">
             {flagCount}
             <span className="ml-2 text-2xl text-mono-fg/60">/ 8</span>
           </p>
+          <JpText
+            text={revealTexts.counterCaption}
+            className="block text-xs leading-7 text-mono-fg/70"
+          />
         </div>
       )}
 
